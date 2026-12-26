@@ -10,8 +10,8 @@ Install Git LFS and uv before the commands below.
 
 ```bash
 git lfs install
-git clone --recurse-submodules https://github.com/OMEGA-i/SuperMimicKit.git
-cd SuperMimicKit
+git clone --recurse-submodules https://github.com/OMEGA-i/OmegaTracker.git
+cd OmegaTracker
 git lfs pull
 git -C third_party/soma-retargeter lfs pull
 uv venv --python 3.12 .venv
@@ -71,7 +71,7 @@ datasets/
 
 LaFAN follows source → SMPL-X → UMR → named 50 Hz motion arrays. BONES-SEED
 uses the planned SOMA BVH → 50 Hz resampling → SOMA Retargeter → training-format
-motions route. The upstream submodule outputs CSV, not SuperMimicKit
+motions route. The upstream submodule outputs CSV, not Ω-Tracker
 `motion.npz`; the public end-to-end adapter is not yet included. Do not feed
 its CSV directly to the trainer. Older UMR BONES adapters remain in the overlay
 as legacy utilities. GRAIL motion and scene outputs must remain paired.

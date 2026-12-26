@@ -5,13 +5,13 @@ const zh=Astro.params.lang==="zh",lang=zh?"zh":"en";
 ---
 <!doctype html>
 <html lang={lang}>
-<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>SuperMimicKit · OMEGA</title></head>
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Ω-Tracker · OMEGA</title></head>
 <body>
 <header><a class="brand" href={`https://omega-i.github.io/${lang}/`}>OMEGA</a>
-<nav><a href={`https://omega-i.github.io/${lang}/reports/supermimickit/`}>{zh?"报告 06":"Report 06"} ↗</a>
-<a href="https://github.com/OMEGA-i/SuperMimicKit">GitHub ↗</a>
+<nav><a href={`https://omega-i.github.io/${lang}/reports/omega-tracker/`}>{zh?"报告 06":"Report 06"} ↗</a>
+<a href="https://github.com/OMEGA-i/OmegaTracker">GitHub ↗</a>
 <a href={import.meta.env.BASE_URL+(zh?"":"zh/")}>{zh?"EN":"中文"}</a></nav></header>
-<main><h1>SuperMimicKit</h1>
+<main><h1>Ω-Tracker</h1>
 <p>{zh?"对照参考动作与实测姿态，在实时仿真中施加扰动。":"Compare reference motion with the tracked pose, then test recovery with a push in live simulation."}</p>
 <div id="scene"><Tracker lang={lang}/></div></main>
 </body></html>

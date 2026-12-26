@@ -1,6 +1,6 @@
 # Course weights and test results — 2026-11-07
 
-[Download the 16 weight bundles](https://github.com/OMEGA-i/SuperMimicKit/releases/tag/courses-20261107).
+[Download the 16 weight bundles](https://github.com/OMEGA-i/OmegaTracker/releases/tag/courses-20261107).
 
 G1, H2, A3 and SIH2300; four independent courses each. These are experimental
 validation-selected models, not claims of convergence or paper-equivalent performance.

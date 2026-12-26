@@ -4,10 +4,10 @@ import {writeFile} from 'node:fs/promises';
 const browser=await chromium.launch({channel:'chrome'});
 try{
   const page=await browser.newPage({viewport:{width:1920,height:1080}});
-  await page.goto(new URL('/SuperMimicKit/tracking/g1.json',process.argv[2]).href);
+  await page.goto(new URL('/OmegaTracker/tracking/g1.json',process.argv[2]).href);
   const still=await page.evaluate(async()=>{
     const {makeEye}=await import('/src/patrol/eye.js');
-    const [cfg,run]=await Promise.all(['/SuperMimicKit/tracking/g1.json','/SuperMimicKit/tracking/g1-turn.json'].map(async p=>(await fetch(p)).json()));
+    const [cfg,run]=await Promise.all(['/OmegaTracker/tracking/g1.json','/OmegaTracker/tracking/g1-turn.json'].map(async p=>(await fetch(p)).json()));
     document.body.innerHTML='<canvas style="width:1920px;height:1080px"></canvas>';
     const canvas=document.querySelector('canvas'),view=await makeEye(canvas,new AbortController().signal,cfg,true);
     view.draw(run.frames[18],'poster');

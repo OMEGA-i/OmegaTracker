@@ -1,6 +1,6 @@
 # Reproduction scope
 
-SuperMimicKit is an independent implementation for G1, H2 and A3. The primary
+Ω-Tracker is an independent implementation for G1, H2 and A3. The primary
 backend is PyTorch plus MuJoCo Warp; an Isaac Sim / PhysX adapter is also included.
 The implementation includes learned dynamics, policy/critic updates, motion
 sampling, observation noise and domain randomization, checkpoint export and

@@ -53,7 +53,7 @@ export function mount(root) {
     view?.dispose(); view = null; frames = []; index = 0;
     transport.hidden = canvas.hidden = push.hidden = true;
     video.hidden = false; range.disabled = false; livePaused = false;
-    video.src = '/SuperMimicKit/tracking/'+body.value+'-'+motion+(matchMedia('(max-width:720px)').matches?'-720':'')+'.mp4';
+    video.src = '/OmegaTracker/tracking/'+body.value+'-'+motion+(matchMedia('(max-width:720px)').matches?'-720':'')+'.mp4';
     get("[data-force]").textContent=""; pull.hidden=true; phase("recorded",t("Motion replay","动作回放"));
     run.disabled = !navigator.gpu || !root.dataset[body.value];
     scenarios.forEach(b=>b.disabled=run.disabled);
@@ -104,7 +104,7 @@ export function mount(root) {
         cfg=course.cfg; trial=startRun(course,routes[name],null,true);
       } else {
         [cfg,result]=await Promise.all([id,id+'-'+name].map(async file=>{
-          const response=await fetch('/SuperMimicKit/tracking/'+file+'.json',{signal});
+          const response=await fetch('/OmegaTracker/tracking/'+file+'.json',{signal});
           if (!response.ok) throw Error(response.status);
           return response.json();
         }));

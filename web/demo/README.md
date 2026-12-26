@@ -1,4 +1,4 @@
-# SuperMimicKit browser demo
+# Ω-Tracker browser demo
 
 Device selection supports G1, H2 and A3. Policy and world-model inference use
 ONNX Runtime Web / WebGPU. Physics uses MuJoCo WASM on the CPU; rendering uses
@@ -19,7 +19,7 @@ From the repository root, inspect the export commands:
 .venv/bin/python -m scripts.serve_web_demo --help
 ```
 
-Download the three robot ZIPs from the [preview release](https://github.com/OMEGA-i/SuperMimicKit/releases/tag/demo-preview-20261024)
+Download the three robot ZIPs from the [preview release](https://github.com/OMEGA-i/OmegaTracker/releases/tag/demo-preview-20261024)
 and extract their `g1/`, `h2/`, `a3/` directories into `web/demo/dist/assets/`.
 They include FP32 ONNX networks, matching robot assets and a dataset-free synthetic
 fixture. **They do not include motion data.** The page displays a setup message

@@ -7,7 +7,7 @@ const browser=await chromium.launch({channel:'chrome'});
 try {
 for(const body of ['g1','a3']){
   const page=await browser.newPage({viewport:{width:1920,height:1080}});
-  await page.goto(new URL('/SuperMimicKit/inspection/warehouse-layout.json',origin).href);
+  await page.goto(new URL('/OmegaTracker/inspection/warehouse-layout.json',origin).href);
   const cfg=await page.evaluate(async body=>{
     const {loadCourse}=await import('/src/patrol/physics.js');
     const {trial}=await import('/src/tracker/trial.js');

@@ -1,4 +1,4 @@
-name: Publish SuperMimicKit on Pages
+name: Publish OmegaTracker on Pages
 on:
   workflow_dispatch:
   push:
@@ -23,7 +23,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: OMEGA-i/OmegaPlayground
-          ref: ecd65c507151273cfa2128befbab0540e57a9f27
+          ref: 134c04d8ce2618088bd2b2757dc17b3826b103dd
           path: OmegaPlayground
           sparse-checkout: pages/src
       - uses: actions/setup-node@v4

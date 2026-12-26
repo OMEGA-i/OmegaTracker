@@ -1,4 +1,4 @@
-# SuperMimicKit
+# Ω-Tracker
 
 ## Course 模型（2026-11-07）
 
@@ -15,7 +15,7 @@ G1 / H2 / A3 / SIH2300 的 a/b/c/d validation-best 权重，以及 LaFAN、BONES
 运行浏览器 demo。独立实现，参考 [SuperMimic](https://supermimic.github.io/)
 与 [supermimic_vibed](https://github.com/zita-ch/supermimic_vibed)。
 
-[![SuperMimicKit 演示：G1、H2、A3](docs/media/teaser.gif)](docs/media/teaser.mp4)
+[![Ω-Tracker 演示：G1、H2、A3](docs/media/teaser.gif)](docs/media/teaser.mp4)
 
 [观看 36 秒 1080p 完整视频](docs/media/teaser.mp4)。实际浏览器录制：
 G1 55.5k · H2 30k · A3 100k，ONNX Runtime Web / WebGPU。
@@ -50,7 +50,7 @@ World model 展示每 32 步与 MuJoCo 物理状态重新同步。
 
 ## 预训练模型预览
 
-[下载预览版](https://github.com/OMEGA-i/SuperMimicKit/releases/tag/demo-preview-20261024)
+[下载预览版](https://github.com/OMEGA-i/OmegaTracker/releases/tag/demo-preview-20261024)
 · [选型、评测与限制](docs/preview-release.md)
 
 | 机器人 | Policy / world iterations | train40 回报 · 失败 | val37 回报 · 失败 |
@@ -73,8 +73,8 @@ H2 使用修正骨盆惯量后重新训练的版本；G1 policy 和 world 均使
 
 ```bash
 git lfs install
-git clone --recurse-submodules https://github.com/OMEGA-i/SuperMimicKit.git
-cd SuperMimicKit
+git clone --recurse-submodules https://github.com/OMEGA-i/OmegaTracker.git
+cd OmegaTracker
 git lfs pull
 git -C third_party/soma-retargeter lfs pull
 uv venv --python 3.12 .venv

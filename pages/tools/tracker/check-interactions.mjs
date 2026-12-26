@@ -4,7 +4,7 @@ const browser=await chromium.launch({channel:'chrome'});
 try {
   const page=await browser.newPage();
   const errors=[];page.on('pageerror',e=>errors.push(String(e)));
-  await page.goto(new URL('/SuperMimicKit/',process.argv[2]).href);
+  await page.goto(new URL('/OmegaTracker/',process.argv[2]).href);
   const root=page.locator('[data-tracker]');
   await root.scrollIntoViewIfNeeded();
   await root.locator('canvas').waitFor();

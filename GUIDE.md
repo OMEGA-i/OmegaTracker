@@ -1,4 +1,4 @@
-# SuperMimicKit
+# Ω-Tracker
 
 ## Course models (2026-11-07)
 
@@ -16,7 +16,7 @@ ONNX Runtime Web / WebGPU. An independent implementation inspired by
 [SuperMimic](https://supermimic.github.io/), with reference to
 [supermimic_vibed](https://github.com/zita-ch/supermimic_vibed).
 
-[![SuperMimicKit teaser: G1, H2 and A3](docs/media/teaser.gif)](docs/media/teaser.mp4)
+[![Ω-Tracker teaser: G1, H2 and A3](docs/media/teaser.gif)](docs/media/teaser.mp4)
 
 [Watch the 36-second 1080p video](docs/media/teaser.mp4). Actual browser capture:
 G1 55.5k · H2 30k · A3 100k, ONNX Runtime Web / WebGPU.
@@ -53,7 +53,7 @@ checkpoints below.
 
 ## Pretrained preview
 
-[Download the preview](https://github.com/OMEGA-i/SuperMimicKit/releases/tag/demo-preview-20261024)
+[Download the preview](https://github.com/OMEGA-i/OmegaTracker/releases/tag/demo-preview-20261024)
 · [Selection, evaluation and limitations](docs/preview-release.md)
 
 | Robot | Policy / world iterations | train40 return · failures | val37 return · failures |
@@ -78,8 +78,8 @@ before running the browser demo. These are experimental previews, not deployment
 
 ```bash
 git lfs install
-git clone --recurse-submodules https://github.com/OMEGA-i/SuperMimicKit.git
-cd SuperMimicKit
+git clone --recurse-submodules https://github.com/OMEGA-i/OmegaTracker.git
+cd OmegaTracker
 git lfs pull
 git -C third_party/soma-retargeter lfs pull
 uv venv --python 3.12 .venv
