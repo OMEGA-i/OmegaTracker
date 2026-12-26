@@ -14,7 +14,7 @@ Choose **Step & turn** or **Walk & stop**. Select **Run tracker** to start local
 
 ## Build the browser demo
 
-Use Node.js 24 in [pages](pages). Clone [PlayGround](https://github.com/OMEGA-i/PlayGround) beside this repository or set PLAYGROUND_PAGES to its pages directory. The build imports the shared renderer and physics runtime. CI pins the PlayGround revision. Live models load from the PlayGround Pages site.
+Use Node.js 24 in [pages](pages). Clone [OmegaPlayground](https://github.com/OMEGA-i/OmegaPlayground) beside this repository or set PLAYGROUND_PAGES to its pages directory. The build imports the shared renderer and physics runtime. CI pins the OmegaPlayground revision. Live models load from the OmegaPlayground Pages site.
 
 ```sh
 cd pages
