@@ -1,0 +1,27 @@
+---
+import Tracker from "../components/Tracker.astro";
+export function getStaticPaths(){return [{params:{lang:undefined}},{params:{lang:"zh"}}]}
+const zh=Astro.params.lang==="zh",lang=zh?"zh":"en";
+---
+<!doctype html>
+<html lang={lang}>
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>SuperMimicKit · OMEGA</title></head>
+<body>
+<header><a class="brand" href={`https://omega-i.github.io/${lang}/`}>OMEGA</a>
+<nav><a href={`https://omega-i.github.io/${lang}/reports/supermimickit/`}>{zh?"报告 06":"Report 06"} ↗</a>
+<a href="https://github.com/OMEGA-i/SuperMimicKit">GitHub ↗</a>
+<a href={import.meta.env.BASE_URL+(zh?"":"zh/")}>{zh?"EN":"中文"}</a></nav></header>
+<main><h1>SuperMimicKit</h1>
+<p>{zh?"对照参考动作与实测姿态，在实时仿真中施加扰动。":"Compare reference motion with the tracked pose, then test recovery with a push in live simulation."}</p>
+<div id="scene"><Tracker lang={lang}/></div></main>
+</body></html>
+<style is:global>
+*{box-sizing:border-box}
+body{--font:system-ui,sans-serif;--mono:ui-monospace,Consolas,monospace;background:#f5f8fc;color:#0a1629;font:16px/1.5 var(--font);max-width:1520px;margin:auto;padding:0 clamp(12px,4vw,64px)}
+body>header,body>header nav{display:flex;align-items:center;gap:clamp(10px,2vw,28px)}
+body>header{justify-content:space-between;padding:20px 0;border-bottom:1px solid #ccd6e1;font-size:clamp(12px,1.4vw,16px)}
+.brand{font-weight:850;letter-spacing:.06em}
+a{text-decoration:none;color:inherit}a:hover{color:#2875c9}
+h1{font-size:clamp(38px,4vw,62px);line-height:1.1;letter-spacing:-.06em;margin:28px 0 8px}
+main>p{margin:0;color:#486079}
+#scene{margin:24px 0 60px;--bg:#fff;--fg:#101d30;--paper:white;--accent:#045ad3;--rule:#cdd9e7;--muted:#49617a;--tint:#edf4ff} [hidden]{display:none!important}button,input,select{font:inherit}button{cursor:pointer}#scene .tracker{box-shadow:0 14px 38px #10213614}#scene .dock,#scene .foot{background:#112238;color:#e4f1ff;padding:16px}#scene .foot p{color:#cdddee}#scene .dock button[data-live]{background:#63eed6;color:#102136}#scene .scene-label{background:#102136;color:#63eed6}</style>

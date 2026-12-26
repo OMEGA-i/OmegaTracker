@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.astro/
+public/models/
+src/components/ModelSwitch.astro
+src/patrol/eye.js
+src/patrol/physics.js
+src/showroom

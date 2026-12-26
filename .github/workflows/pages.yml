@@ -1,0 +1,42 @@
+name: Publish SuperMimicKit on Pages
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["pages/**", ".github/workflows/pages.yml"]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: github-pages
+    defaults:
+      run:
+        working-directory: pages
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: OMEGA-i/PlayGround
+          ref: a8df82fb0897528a038f5e821b683663c40ac809
+          path: PlayGround
+          sparse-checkout: pages/src
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: pages/package-lock.json
+      - run: npm ci
+      - run: npm run build
+        env:
+          PLAYGROUND_PAGES: ../PlayGround/pages
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: pages/dist
+      - uses: actions/deploy-pages@v4
