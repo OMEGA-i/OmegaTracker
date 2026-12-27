@@ -16,7 +16,7 @@
     "right_wrist_yaw_Link"
   ],
   "robot": "agibot_a3",
-  "asset_env": "SUPERMIMIC_A3_MJCF",
+  "asset_env": "OMEGA_TRACKER_A3_MJCF",
   "asset_format": "mjcf",
   "default_pose": {},
   "actuators": [

@@ -4,7 +4,7 @@
   "mujoco_nativeccd": false,
   "mujoco_nconmax": 512,
   "mujoco_njmax": 4096,
-  "asset_env": "SUPERMIMIC_SIH2300_MJCF",
+  "asset_env": "OMEGA_TRACKER_SIH2300_MJCF",
   "asset_format": "mjcf",
   "tracked_bodies": [
     "Hips",
@@ -643,7 +643,7 @@
     "packing_contract": "omegasih-unified-pose50-v2",
     "xml_sha256": "db4ca941415e45af61058a288cf25c4598066f0f91b65a174518dfb7883eff96",
     "yaml_sha256": "bad14044c077eb1032aaf2f73fb80ce5402530a703c132da6af7456483f22805",
-    "yaml_env": "SUPERMIMIC_SIH2300_YAML",
+    "yaml_env": "OMEGA_TRACKER_SIH2300_YAML",
     "source_commit": "4ab21198373010df84d88e9443f8df5040dd3ab4"
   },
   "simulation_max_abs_state": 1000

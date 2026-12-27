@@ -121,7 +121,7 @@ def main():
         env = dict(
             os.environ,
             PYTHONPATH=os.pathsep.join(
-                [str(pg / "src"), str(Path(cfg["joystick"]) / "src")]
+                [str(pg / "src"), str(Path(cfg["steer"]) / "src")]
             ),
             PYTHONDONTWRITEBYTECODE="1",
         )

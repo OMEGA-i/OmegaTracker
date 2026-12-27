@@ -16,7 +16,7 @@
     "right_wrist_yaw_link"
   ],
   "robot": "unitree_h2",
-  "asset_env": "SUPERMIMIC_H2_MJCF",
+  "asset_env": "OMEGA_TRACKER_H2_MJCF",
   "asset_format": "mjcf",
   "default_pose": {},
   "actuators": [
