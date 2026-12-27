@@ -1,24 +1,22 @@
 ---
-import ModelSwitch from "./ModelSwitch.astro";
+import catalog from "../../../pretrained/courses-20261107/catalog.json";
 const en = Astro.props.lang === "en";
 const t = (a: string, b: string) => (en ? a : b);
 const root = "https://github.com/OMEGA-i/OmegaTracker";
 const courses = root + "/releases/download/courses-20261107/";
-const steps = [
-  [45, 30, 45, 50],
-  [15, 25, 30, 40],
-  [20, 40, 35, 50],
-  [20, 15, 35, 35],
-];
-const previews = root + "/releases/download/demo-preview-20261024/";
+const robots = ["g1", "h2", "a3", "sih2300"];
+const labels = ["LaFAN", "BONES-SEED", "LaFAN → BONES-SEED", "BONES-SEED → LaFAN"];
+const steps = Object.fromEntries(robots.map(id => [id, catalog.filter(item => item.robot === id).sort((a,b)=>a.course.localeCompare(b.course)).map(item => item.iteration/1000)]));
+const courseBase = import.meta.env.PUBLIC_COURSES_BASE || "/OmegaTracker/courses/";
 ---
 
 <section
   class="motion-lab tracker"
   data-tracker
+  data-library={import.meta.env.PUBLIC_TRACKER_LIBRARY || "/OmegaTracker/references/index.json"}
   data-en={en}
-  data-g1={import.meta.env.PUBLIC_G1_PATROL_MANIFEST || "https://omega-i.github.io/OmegaPlayground/models/g1/patrol.json"}
-  data-a3={import.meta.env.PUBLIC_A3_PATROL_MANIFEST || "https://omega-i.github.io/OmegaPlayground/models/a3/patrol.json"}
+  data-courses={courseBase}
+  data-catalog={JSON.stringify(catalog)}
   aria-label={t("Ω-Tracker whole-body tracking studio", "Ω-Tracker 全身物理跟踪实验台")}
 >
   <div class="motion-stage">
@@ -30,12 +28,11 @@ const previews = root + "/releases/download/demo-preview-20261024/";
           "在三维空间拖动旋转视角，实时仿真中可拖住机器人施加外力"
         )}
       ></canvas>
-      <video hidden controls playsinline preload="metadata"></video>
 
       <div class="stage-caption">
         <span class="mode-tag">
           <i class="status-dot"></i>
-          <span data-phase>{t("Recorded 50 Hz trial", "预录 50 Hz 物理轨迹")}</span>
+          <span data-phase>{t("Loading policy", "载入策略")}</span>
         </span>
         <strong data-body-title>Unitree G1 · LAFAN a45k</strong>
         <span class="force-pill" data-force></span>
@@ -61,8 +58,8 @@ const previews = root + "/releases/download/demo-preview-20261024/";
     </div>
 
     <div class="line-key">
-      <span>{t("Measured pelvis path (50 Hz)", "实测骨盆轨迹（50 Hz）")}</span>
-      <span>{t("Reference target & ghost (25 Hz)", "参考轨迹与姿态虚影（25 Hz）")}</span>
+      <span>{t("Reference pose", "参考姿态")}</span>
+      <span>{t("Tracked pose", "策略跟踪姿态")}</span>
     </div>
 
     <div class="time-bar transport">
@@ -76,6 +73,7 @@ const previews = root + "/releases/download/demo-preview-20261024/";
         aria-label={t("Frame", "逐帧查看")}
       />
       <output data-time>0.00 s</output>
+      <button type="button" data-compare aria-pressed="true">{t("Side by side", "并排对照")}</button>
       <button type="button" data-ghost-toggle aria-pressed="true">
         {t("Reference ghost", "参考虚影")}
       </button>
@@ -88,27 +86,36 @@ const previews = root + "/releases/download/demo-preview-20261024/";
     <div class="engine">
       <div>
         <span>{t("Physics runtime", "物理与推理后端")}</span>
-        <strong data-provider>MuJoCo · 3D Replay</strong>
+        <strong data-provider>…</strong>
       </div>
-      <span class="lab-tag">OMEGA / MOTION STUDIO</span>
+      <span class="lab-tag" data-rate>50 Hz · ONNX</span>
     </div>
 
-    <h2>{t("Whole-body tracking", "全身物理跟踪")}</h2>
+    <h2>{t("Motion library", "动作序列库")}</h2>
 
     <div class="control-group">
-      <ModelSwitch control="tracker-body" label={t("Embodiment", "机器人本体")} />
+      <span class="group-label">{t("Embodiment", "机器人本体")}</span>
+      <div class="robots" role="radiogroup" aria-label={t("Embodiment", "机器人本体")}>
+        {robots.map(id => <label><input type="radio" name="robot" value={id} checked={id==="g1"}/><span>{id.toUpperCase()}</span></label>)}
+      </div>
+      <label class="group-label" for="checkpoint">{t("Policy checkpoint","策略检查点")}</label>
+      <select id="checkpoint" data-course>
+        {labels.map((label,i) => <option value={"abcd"[i]} data-label={label}>{label}</option>)}
+      </select>
     </div>
 
     <div class="control-group">
-      <span class="group-label">{t("Reference maneuver", "参考动作片段")}</span>
-      <div class="motions" role="group" aria-label={t("Motion", "动作")}>
-        <button type="button" data-motion="turn" aria-pressed="true">
-          {t("Step & turn", "迈步转向")}
-        </button>
-        <button type="button" data-motion="walk" aria-pressed="false">
-          {t("Walk & stop", "直行停步")}
-        </button>
-      </div>
+      <label class="group-label" for="reference-source">{t("Motion reference", "参考动作")}</label>
+      <select id="reference-source" data-source disabled>
+        <option value="BONES-SEED">BONES-SEED</option>
+        <option value="LaFAN">LaFAN</option>
+      </select>
+      <select data-library-choice disabled aria-label={t("Reference sequence","参考动作片段")}></select>
+      <label class="local-library" hidden data-import-label>
+        {t("Open local LaFAN folder", "打开本地 LaFAN 文件夹")}
+        <input type="file" data-import webkitdirectory multiple hidden />
+      </label>
+      <small class="transfer-notice" data-reference-status aria-live="polite"></small>
     </div>
 
     <div class="telemetry">
@@ -130,23 +137,8 @@ const previews = root + "/releases/download/demo-preview-20261024/";
 
     <div class="live-actions">
       <button type="button" class="primary-cta" data-run>
-        {t("Start live 200 Hz physics", "启动 200 Hz 实时物理仿真")}
+        {t("Run policy again", "重新运行策略")}
       </button>
-      <button type="button" class="push-cta" data-push hidden>
-        {t("Push torso · 80 N", "施加侧向推力 · 80 N")}
-      </button>
-      <button type="button" class="secondary-cta" data-inspect hidden>
-        {t("Return to recorded trial", "返回预录三维轨迹")}
-      </button>
-    </div>
-
-    <div class="control-group">
-      <span class="group-label">{t("Perturbation presets (live)", "物理扰动实验（实时运行）")}</span>
-      <div class="experiments" aria-label={t("Physics experiments", "物理实验")}>
-        <button type="button" data-experiment="balance">{t("80 N push", "80 N 推力恢复")}</button>
-        <button type="button" data-experiment="ice">{t("Ice · 0.15× μ", "低摩擦冰面")}</button>
-        <button type="button" data-experiment="passive">{t("Policy off", "关闭策略驱动")}</button>
-      </div>
     </div>
 
     <div class="env-controls">
@@ -156,7 +148,8 @@ const previews = root + "/releases/download/demo-preview-20261024/";
         <input type="range" data-friction min=".1" max="1.7" step=".05" value="1" />
       </label>
       <div class="toggles">
-        <label><input type="checkbox" checked data-ghost />{t("Show 25 Hz ghost", "叠加 25 Hz 参考虚影")}</label>
+        <input type="checkbox" checked data-ghost hidden />
+        <label><input type="checkbox" checked data-loop />{t("Loop sequence", "循环运行")}</label>
         <label><input type="checkbox" checked data-policy />{t("50 Hz policy actuation", "启用 50 Hz 策略控制")}</label>
       </div>
     </div>
@@ -167,6 +160,7 @@ const previews = root + "/releases/download/demo-preview-20261024/";
         "Drag to orbit · Scroll to zoom. In live physics, drag any robot link to apply a directional force.",
         "拖动画面环绕观察 · 滚轮缩放。实时物理模式下，可直接拖拉机器人任意部位施加方向外力。"
       )}
+      <a href="https://bones.studio/">Motion Data by Bones Studio</a>
     </p>
   </div>
 </section>
@@ -193,24 +187,22 @@ const previews = root + "/releases/download/demo-preview-20261024/";
         </tr>
       </thead>
       <tbody>
-        {["g1", "a3", "h2", "sih2300"].map((body, i) => (
+        {robots.map(body => (
           <tr>
             <th>{body.toUpperCase()}</th>
             <td>
               {["a_lafan_50k", "b_bones_50k", "c_lafan25k_bones25k", "d_bones25k_lafan25k"].map((c, j) => (
                 <a href={courses + body + "-" + c + ".zip"}>
-                  {["LAFAN", "BONES", "LAFAN → BONES", "BONES → LAFAN"][j]} · {steps[i][j]}k
+                  {["LAFAN", "BONES", "LAFAN → BONES", "BONES → LAFAN"][j]} · {steps[body][j]}k
                 </a>
               ))}
             </td>
             <td>
-              {i < 3 ? (
-                <a href={previews + "OmegaTracker-" + body + "-" + ["55k5", "100k", "30k"][i] + "-onnx-fp32.zip"}>
-                  {["55.5k", "100k", "30k"][i]}
+              {["a","b","c","d"].map((key,j) => (
+                <a href={courseBase + body + "/" + key + ".onnx"} download={body + "-" + key + ".onnx"}>
+                  {key.toUpperCase()} · {steps[body][j]}k
                 </a>
-              ) : (
-                "—"
-              )}
+              ))}
             </td>
           </tr>
         ))}
@@ -408,7 +400,7 @@ const previews = root + "/releases/download/demo-preview-20261024/";
     border-top: 2.5px solid var(--accent);
   }
   .line-key span + span::before {
-    border-top: 2px dashed var(--coral);
+    border-top: 2px solid white;
   }
 
   .time-bar {
@@ -509,49 +501,13 @@ const previews = root + "/releases/download/demo-preview-20261024/";
     font-weight: 520;
   }
 
-  .motion-panel :global(omega-model-switch) {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    font-size: 12.5px;
-    color: var(--muted);
-  }
-
-  .motions,
-  .experiments {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 6px;
-    background: #0b1828;
-    padding: 4px;
-    border-radius: 12px;
-    border: 1px solid var(--rule);
-  }
-  .experiments {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .motions button,
-  .experiments button {
-    padding: 8px 10px;
-    border-radius: 8px;
-    font-size: 13px;
-    font-weight: 560;
-    color: var(--muted);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .motions button[aria-pressed="true"],
-  .experiments button[aria-pressed="true"] {
-    background: #223850;
-    color: var(--accent);
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
-  }
-  .motions button:hover,
-  .experiments button:hover {
-    color: white;
-  }
+  .transfer-notice { color:var(--muted); font-size:12px; }
+  .robots { display:grid; grid-template-columns:1fr 1fr 1fr 1.5fr; gap:5px; }
+  .robots label { position:relative; }
+  .robots input { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; margin:0; }
+  .robots span { display:block; text-align:center; padding:9px 0; background:#19283a; border:1px solid #354760; color:#bad0e2; font-size:13px; border-radius:7px; }
+  .robots input:checked + span { background:#16363d; border-color:#64efd2; color:#89ffe2; }
+  .robots input:focus-visible + span { outline:2px solid white; }
 
   .telemetry {
     padding: 12px 14px;
@@ -591,7 +547,6 @@ const previews = root + "/releases/download/demo-preview-20261024/";
     gap: 8px;
   }
   .primary-cta,
-  .push-cta,
   .secondary-cta {
     width: 100%;
     padding: 11px 16px;
@@ -605,18 +560,12 @@ const previews = root + "/releases/download/demo-preview-20261024/";
     background: var(--accent) !important;
     color: #061e24 !important;
   }
-  .push-cta {
-    background: rgba(255, 170, 107, 0.16) !important;
-    color: var(--coral) !important;
-    border: 1px solid var(--coral) !important;
-  }
   .secondary-cta {
     background: var(--paper) !important;
     color: var(--fg) !important;
     border: 1px solid var(--rule) !important;
   }
   .primary-cta:hover,
-  .push-cta:hover,
   .secondary-cta:hover {
     opacity: 0.92;
   }
@@ -679,11 +628,11 @@ const previews = root + "/releases/download/demo-preview-20261024/";
 
   .weights {
     margin: 24px 0 36px;
-    background: #ffffff;
-    border: 1px solid #d4dde8;
+    background: #101927;
+    border: 1px solid #354760;
     border-radius: 14px;
     padding: 16px 22px;
-    color: #0d1b2e;
+    color: #dce8f0;
   }
   .weights summary {
     font-weight: 640;
@@ -694,7 +643,7 @@ const previews = root + "/releases/download/demo-preview-20261024/";
     font-size: 14.5px;
   }
   .weights a {
-    color: #1554c2;
+    color: #90cbff;
     margin-right: 10px;
   }
   .weights-table-wrap {
@@ -738,11 +687,25 @@ const previews = root + "/releases/download/demo-preview-20261024/";
     }
     .camera-row {
       top: auto;
-      bottom: 12px;
-      right: 12px;
-    }
-    .experiments {
-      grid-template-columns: 1fr;
+      bottom: 4px;
+      right: 6px;
     }
   }
+
+  .tracker { background:#101927; border-radius:16px; }
+  .tracker .motion-panel { gap:9px; padding:16px; background:#101927; }
+  .tracker .engine { border:0; background:none; padding:0; }
+  .tracker .motion-panel h2 { font-size:20px; letter-spacing:-.035em; }
+  .local-library { cursor:pointer; color:var(--accent); font-size:13px; text-decoration:underline; }
+  .tracker [hidden] { display:none !important; }
+  .tracker .time-bar { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+  .tracker .time-bar input { flex:1; min-width:75px; }
+  .tracker [data-compare][aria-pressed=true] { color:#64efd2; }
+  .tracker .motion-spec { display:none; }
+  @media(max-width:560px){ .tracker .stage canvas {height:calc(100% - 38px)} .tracker .camera-row { transform:scale(.88); transform-origin:bottom right; } }
+  .tracker .stage { background:radial-gradient(ellipse at 50% 70%,#34485a,#0d1725); }
+  .tracker .line-key { justify-content:center; }
+  .tracker .control-group { gap:5px; }
+  .tracker .control-group select { font-size:13px; }
+  .tracker [data-source], .tracker [data-course], .tracker [data-library-choice] { width:100%; min-width:0; background:#19283a; border:1px solid #405672; color:#eef6ff; border-radius:8px; padding:10px; }
 </style>

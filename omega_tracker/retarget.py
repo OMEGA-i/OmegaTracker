@@ -12,7 +12,8 @@ from scipy.spatial.transform import Rotation, Slerp
 
 def resample(qpos, fps, target=50):
     src = np.arange(len(qpos)) / fps
-    dst = np.arange(int(np.floor(src[-1] * target)) + 1) / target
+    # Preserve the final sample when the source already runs at the policy rate.
+    dst = src if fps == target else np.arange(int(np.floor(src[-1] * target)) + 1) / target
     out = np.stack([np.interp(dst, src, qpos[:, i]) for i in range(qpos.shape[1])], -1)
     out[:, 3:7] = Slerp(src, Rotation.from_quat(qpos[:, 3:7][:, [1, 2, 3, 0]]))(
         dst

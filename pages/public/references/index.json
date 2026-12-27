@@ -1,0 +1,122 @@
+[
+  {
+    "dataset": "BONES-SEED",
+    "label": "alone R 001  A275 M",
+    "file": "BONES-SEED-alone_R_001__A275_M.f32",
+    "retargeter": "UMR",
+    "bodies": [
+      "a3",
+      "g1",
+      "h2",
+      "sih2300"
+    ]
+  },
+  {
+    "dataset": "BONES-SEED",
+    "label": "body search 003  A276 M",
+    "file": "BONES-SEED-body_search_003__A276_M.f32",
+    "retargeter": "UMR",
+    "bodies": [
+      "a3",
+      "g1",
+      "h2",
+      "sih2300"
+    ]
+  },
+  {
+    "dataset": "BONES-SEED",
+    "label": "dancing routine V002 001  A273",
+    "file": "BONES-SEED-dancing_routine_V002_001__A273.f32",
+    "retargeter": "UMR",
+    "bodies": [
+      "a3",
+      "g1",
+      "h2",
+      "sih2300"
+    ]
+  },
+  {
+    "dataset": "BONES-SEED",
+    "label": "eating apple R 002  A276 M",
+    "file": "BONES-SEED-eating_apple_R_002__A276_M.f32",
+    "retargeter": "UMR",
+    "bodies": [
+      "a3",
+      "g1",
+      "h2",
+      "sih2300"
+    ]
+  },
+  {
+    "dataset": "BONES-SEED",
+    "label": "horse riding R 001  A273",
+    "file": "BONES-SEED-horse_riding_R_001__A273.f32",
+    "retargeter": "UMR",
+    "bodies": [
+      "a3",
+      "g1",
+      "h2",
+      "sih2300"
+    ]
+  },
+  {
+    "dataset": "BONES-SEED",
+    "label": "lamenting 002  A276 M",
+    "file": "BONES-SEED-lamenting_002__A276_M.f32",
+    "retargeter": "UMR",
+    "bodies": [
+      "a3",
+      "g1",
+      "h2",
+      "sih2300"
+    ]
+  },
+  {
+    "dataset": "BONES-SEED",
+    "label": "lasso dance R 001  A273 M",
+    "file": "BONES-SEED-lasso_dance_R_001__A273_M.f32",
+    "retargeter": "UMR",
+    "bodies": [
+      "a3",
+      "g1",
+      "h2",
+      "sih2300"
+    ]
+  },
+  {
+    "dataset": "BONES-SEED",
+    "label": "on the edge 003  A273 M",
+    "file": "BONES-SEED-on_the_edge_003__A273_M.f32",
+    "retargeter": "UMR",
+    "bodies": [
+      "a3",
+      "g1",
+      "h2",
+      "sih2300"
+    ]
+  },
+  {
+    "dataset": "BONES-SEED",
+    "label": "painting R 002  A275 M",
+    "file": "BONES-SEED-painting_R_002__A275_M.f32",
+    "retargeter": "UMR",
+    "bodies": [
+      "a3",
+      "g1",
+      "h2",
+      "sih2300"
+    ]
+  },
+  {
+    "dataset": "BONES-SEED",
+    "label": "reach jump R 002  A274 M",
+    "file": "BONES-SEED-reach_jump_R_002__A274_M.f32",
+    "retargeter": "UMR",
+    "bodies": [
+      "a3",
+      "g1",
+      "h2",
+      "sih2300"
+    ]
+  }
+]

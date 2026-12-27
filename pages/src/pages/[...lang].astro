@@ -24,11 +24,7 @@ const zh = Astro.params.lang === "zh",
     </header>
     <main>
       <h1>Ω-Tracker</h1>
-      <p>
-        {zh
-          ? "在三维空间对照 25 Hz 参考动作与 50 Hz 物理跟踪姿态，或启动 200 Hz 实时物理仿真施加推力测试恢复。"
-          : "Compare 25 Hz reference targets with 50 Hz tracked poses in 3D, or start 200 Hz live physics and push the robot to test recovery."}
-      </p>
+      <p>{zh ? "选择预定义动作，实时对照参考姿态和 50 Hz 策略在 MuJoCo 中的跟踪结果。" : "Choose a sequence and compare the reference with a humanoid running a 50 Hz policy in MuJoCo."}</p>
       <div id="scene"><Tracker lang={lang} /></div>
     </main>
   </body>
@@ -88,4 +84,11 @@ const zh = Astro.params.lang === "zh",
   [hidden] {
     display: none !important;
   }
+
+  body { background:#0a111c; color:#eef4ff; }
+  header { border-color:#26364a; }
+  main > p { color:#a5b8ce; max-width:none; }
+  h1 { font-size:clamp(30px,3vw,44px); margin:16px 0 6px; }
+  a:hover { color:#84e7dd; }
+  #scene { margin-top:18px; }
 </style>
