@@ -2,7 +2,7 @@ import json
 from pathlib import Path
 import numpy as np
 import pytest
-from supermimic.scene_pair import digest, load_pair, export_pair
+from omega_tracker.scene_pair import digest, load_pair, export_pair
 
 
 def fixture(tmp_path):

@@ -5,11 +5,11 @@ from datetime import datetime, timezone
 from pathlib import Path
 import mujoco as mj
 import torch
-from supermimic.core_v2 import Actor, Layout, WorldModel
-from supermimic.kinematics import Kinematics
+from omega_tracker.core_v2 import Actor, Layout, WorldModel
+from omega_tracker.kinematics import Kinematics
 from scripts.export_web_demo import inference_metadata, package_model
 from scripts.export_web_onnx import export_networks, rollout_fixture
-from supermimic.mjwarp import build_model
+from omega_tracker.mjwarp import build_model
 
 
 def refresh(checkpoint_path, assets, publish=True):
@@ -43,7 +43,7 @@ def refresh(checkpoint_path, assets, publish=True):
             pid = int(checkpoint_path.parent.with_suffix('.pid').read_text())
             proc = Path(f'/proc/{pid}')
             argv = proc.joinpath('cmdline').read_bytes().split(b'\0')
-            if b'supermimic.train' not in argv or os.fsencode(checkpoint_path.parent) not in argv:
+            if b'omega_tracker.train' not in argv or os.fsencode(checkpoint_path.parent) not in argv:
                 raise ValueError('Cannot resolve asset from the active training process')
             env = dict(x.split('=', 1) for x in proc.joinpath('environ').read_text().split('\0') if '=' in x)
             source_path = env[ckpt['config']['asset_env']]

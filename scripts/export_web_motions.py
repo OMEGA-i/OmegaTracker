@@ -8,7 +8,7 @@ from pathlib import Path
 import re
 
 import numpy as np
-from supermimic.data import select_motion_paths
+from omega_tracker.data import select_motion_paths
 
 
 def export(motions: Path, assets: Path, expected_count: int):

@@ -1,5 +1,5 @@
 import pytest
-from supermimic.precision import configure_precision
+from omega_tracker.precision import configure_precision
 
 
 @pytest.mark.parametrize("mode", ["fp32", "tf32", "bf16"])

@@ -4,7 +4,7 @@ import numpy as np
 import pytest
 
 pytest.importorskip("mujoco")
-from supermimic.retarget import convert
+from omega_tracker.retarget import convert
 
 
 def fixture(tmp_path):
@@ -61,7 +61,7 @@ def test_umr_export_rejects_mismatched_contract(tmp_path, field, value):
 
 def test_dataset_snapshot_resume_and_integrity(tmp_path):
     import hashlib
-    from supermimic.retarget import export_dataset
+    from omega_tracker.retarget import export_dataset
 
     xml, result, _ = fixture(tmp_path)
     source = tmp_path / "dataset"

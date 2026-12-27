@@ -13,5 +13,5 @@ try{
     view.draw(run.frames[18],'poster');
     return canvas.toDataURL('image/webp',.9).split(',')[1];
   });
-  await writeFile('public/previews/supermimickit-front.webp',Buffer.from(still,'base64'));
+  await writeFile('public/previews/omega-tracker-front.webp',Buffer.from(still,'base64'));
 }finally{await browser.close();}

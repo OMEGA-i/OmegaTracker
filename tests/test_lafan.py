@@ -1,6 +1,6 @@
 import numpy as np
 
-from supermimic.lafan import load_bvh
+from omega_tracker.lafan import load_bvh
 
 
 def test_bvh_intrinsic_rotation_fk_and_basis(tmp_path):

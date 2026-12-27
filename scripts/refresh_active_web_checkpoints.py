@@ -5,9 +5,9 @@ import os
 from pathlib import Path
 from scripts.refresh_web_checkpoint import refresh
 
-root = Path(os.environ.get('SUPERMIMIC_OUTPUT_ROOT', 'outputs'))
-assets = Path(os.environ.get('SUPERMIMIC_WEB_ASSETS', 'web/demo/dist/assets'))
-with open('/tmp/supermimic-web-checkpoint-refresh.lock', 'w') as lock:
+root = Path(os.environ.get('OMEGA_TRACKER_OUTPUT_ROOT', 'outputs'))
+assets = Path(os.environ.get('OMEGA_TRACKER_WEB_ASSETS', 'web/demo/dist/assets'))
+with open('/tmp/omega-tracker-web-checkpoint-refresh.lock', 'w') as lock:
     fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
     runs = {}
     for pidfile in root.glob('*.pid'):
@@ -15,7 +15,7 @@ with open('/tmp/supermimic-web-checkpoint-refresh.lock', 'w') as lock:
         try:
             pid = int(pidfile.read_text())
             args = Path(f'/proc/{pid}/cmdline').read_bytes().split(b'\0')
-            if b'supermimic.train' not in args or os.fsencode(run) not in args:
+            if b'omega_tracker.train' not in args or os.fsencode(run) not in args:
                 continue
             config = json.loads((run / 'run.json').read_text())
             robot = Path(config['config']).stem

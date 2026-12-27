@@ -3,8 +3,8 @@ import argparse,json,re
 from pathlib import Path
 import numpy as np
 import torch
-from supermimic.core_v2 import Actor,Layout,Learner
-from supermimic.precision import configure_precision
+from omega_tracker.core_v2 import Actor,Layout,Learner
+from omega_tracker.precision import configure_precision
 
 
 def main():

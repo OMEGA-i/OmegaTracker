@@ -32,7 +32,7 @@ from pathlib import Path
 import numpy as np
 from scipy.spatial.transform import Rotation as R
 
-from supermimic.lafan import load_bvh
+from omega_tracker.lafan import load_bvh
 
 lafan_frame_offsets = {
     "world": R.from_euler("x", 0),

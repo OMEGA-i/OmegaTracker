@@ -2,8 +2,8 @@ import numpy as np
 import pytest
 import torch
 import mujoco as mj
-from supermimic.kinematics import Kinematics, qrot, qconj, qmul, qexp
-from supermimic.core_v2 import Layout, WorldModel, Learner
+from omega_tracker.kinematics import Kinematics, qrot, qconj, qmul, qexp
+from omega_tracker.core_v2 import Layout, WorldModel, Learner
 
 XML = """<mujoco><worldbody><body name="root"><freejoint/><geom size=".1" mass="2"/>
 <body name="fixed" pos=".2 .1 .1" quat=".9238795 0 0 .3826834"><geom size=".1"/>
@@ -145,7 +145,7 @@ def test_v2_training_backward_and_checkpoint_roundtrip(tmp_path):
 def test_split_exact_disjoint_and_complete(tmp_path):
     from pathlib import Path
     import json
-    from supermimic.data import select_motion_paths
+    from omega_tracker.data import select_motion_paths
 
     manifest = json.loads(Path("configs/lafan40.json").read_text())
     paths = [Path(n) / "motion.npz" for n in manifest["motions"] + manifest["test37"]]
@@ -208,7 +208,7 @@ def test_batched_execution_preserves_losses_and_parameter_updates():
 
 
 def test_compiler_preflight_fails_with_actionable_message(monkeypatch):
-    from supermimic.compiler import check_compiler
+    from omega_tracker.compiler import check_compiler
 
     monkeypatch.setenv("CC", "/missing/compiler")
     monkeypatch.setenv("CXX", "/missing/compiler++")
@@ -223,7 +223,7 @@ def test_precision_is_opt_in():
 
 
 def test_cross_components_match_values_and_gradients():
-    from supermimic.kinematics import cross3
+    from omega_tracker.kinematics import cross3
 
     a = torch.randn(8, 1, 3, requires_grad=True)
     b = torch.randn(8, 4, 3, requires_grad=True)
@@ -237,7 +237,7 @@ def test_cross_components_match_values_and_gradients():
 
 
 def test_running_norm_freezes_without_host_scalar_branch():
-    from supermimic.core_v2 import RunningNorm
+    from omega_tracker.core_v2 import RunningNorm
 
     n = RunningNorm(3)
     n.update(torch.randn(8, 3))

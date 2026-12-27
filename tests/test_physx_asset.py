@@ -1,7 +1,7 @@
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
-from supermimic.physx import stage_physx_asset
+from omega_tracker.physx import stage_physx_asset
 
 
 def test_scene_plane_removed_without_changing_robot_or_source(tmp_path):

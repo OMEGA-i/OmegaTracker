@@ -18,7 +18,7 @@ def write(path, data):
 def initialize(cfg, role):
     import swanlab
     os.environ['SWANLAB_API_KEY'] = Path(cfg['key_file']).read_text().strip()
-    run = swanlab.init(project=cfg.get('project', 'SuperMimicKit'), workspace=cfg.get('workspace'),
+    run = swanlab.init(project=cfg.get('project', 'OmegaTracker'), workspace=cfg.get('workspace'),
         experiment_name=cfg['experiment_name'], id=cfg['experiment_id'],
         parallel='shared', mode='online',
         logdir=str(Path(cfg['state_dir'])/'swanlog'/role),
@@ -98,7 +98,7 @@ def evaluate(cfg):
                 asset_hash=d['training_contract']['asset_sha256']
                 asset_env=checkpoint_asset_env(cfg,asset_hash)
                 asset_path=Path(asset_env[d['config']['asset_env']])
-                from supermimic.asset_identity import verify_asset
+                from omega_tracker.asset_identity import verify_asset
                 verify_asset(asset_path, asset_hash)
                 del d
                 env=dict(os.environ,**asset_env,OMP_NUM_THREADS='2',MKL_NUM_THREADS='2',CUDA_VISIBLE_DEVICES=str(cfg['gpu']))

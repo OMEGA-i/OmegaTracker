@@ -1,5 +1,5 @@
 import torch
-from supermimic.checkpoints import save_evaluation_checkpoint
+from omega_tracker.checkpoints import save_evaluation_checkpoint
 
 
 def test_paired_archive_excludes_replay_and_is_immutable(tmp_path):

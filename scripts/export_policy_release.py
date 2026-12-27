@@ -11,8 +11,8 @@ import onnxruntime as ort
 import torch
 
 from scripts.export_web_onnx import PolicyGraph
-from supermimic.core_v2 import Actor, Layout
-from supermimic.physx import actuator_gains
+from omega_tracker.core_v2 import Actor, Layout
+from omega_tracker.physx import actuator_gains
 
 ROBOTS = ('g1', 'h2', 'a3')
 
@@ -71,7 +71,7 @@ def export(checkpoint, output, robot, iterations):
         if len(matches)!=1:raise ValueError('Ambiguous actuator')
         kp,kd = actuator_gains(matches[0]);scales.append(.25*matches[0]['effort']/kp)
         gains.append(dict(stiffness=kp,damping=kd,effort=matches[0]['effort']))
-    metadata = dict(format='supermimickit-policy-v1',robot=robot,completed_iterations=iterations,
+    metadata = dict(format='omega-tracker-policy-v1',robot=robot,completed_iterations=iterations,
         learner_version=2,precision='float32',opset=17,contains_world_model=False,
         source_checkpoint_sha256=sha(checkpoint),source_asset_sha256=saved['training_contract']['asset_sha256'],
         training_backend=saved['training_contract']['backend'],training_precision=saved['training_contract']['precision'],
@@ -81,7 +81,7 @@ def export(checkpoint, output, robot, iterations):
         history_order='oldest to newest',joint_names=saved['joint_names'],body_names=saved['body_names'],
         default_pose=default,action_scale=scales,actuator_gains=gains,control_dt=.02,
         action_interpretation='PD target = default_pose + action_scale * action; apply matching training joint-limit handling',
-        feature_implementation='supermimic.core_v2.Layout.obs and Layout.goals',
+        feature_implementation='omega_tracker.core_v2.Layout.obs and Layout.goals',
         normalizers={name:{'mean':norm.mean.tolist(),'std':norm.std().tolist()} for name,norm in [('obs',actor.obs_norm),('goal',actor.goal_norm)]})
     (output/'metadata.json').write_text(json.dumps(metadata,indent=2)+'\n')
     (output/'config.json').write_text(json.dumps(public,indent=2)+'\n')
@@ -91,7 +91,7 @@ def export(checkpoint, output, robot, iterations):
     (output/'validation.json').write_text(json.dumps(report,indent=2)+'\n')
     (output/'README.md').write_text(f'''# {robot.upper()} policy — {iterations:,} iterations
 
-Unofficial SuperMimicKit policy, exported from the exact saved iteration in FP32.
+Unofficial OmegaTracker policy, exported from the exact saved iteration in FP32.
 This archive contains policy only: no world model, critic, optimizer, robot mesh,
 or motion dataset. It is not a drop-in full browser-demo asset directory.
 
@@ -99,7 +99,7 @@ Inputs are float32 `history` {metadata['inputs']['history']} (oldest first) and
 `goal_features` {metadata['inputs']['goal_features']}. Output `action` is
 {metadata['output']['action']}. Batch size is fixed at 1. Normalization is
 embedded: do not normalize inputs again. Build observations and ten future goal
-features with `supermimic.core_v2.Layout.obs` / `Layout.goals`; eleven reference
+features with `omega_tracker.core_v2.Layout.obs` / `Layout.goals`; eleven reference
 states include the current frame. Joint/body order and PD control parameters
 are in metadata.json. Use compatible robot physics and joint-limit handling.
 

@@ -2,7 +2,7 @@ import hashlib
 import json
 from pathlib import Path
 import pytest
-from supermimic.asset_identity import verify_asset
+from omega_tracker.asset_identity import verify_asset
 
 
 def test_relocated_asset_rejects_physics_and_mesh_changes(tmp_path):

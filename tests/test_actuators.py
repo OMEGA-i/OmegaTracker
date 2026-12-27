@@ -2,7 +2,7 @@ import math
 
 import pytest
 
-from supermimic.physx import actuator_gains
+from omega_tracker.physx import actuator_gains
 
 
 def test_zero_armature_supplier_gains():

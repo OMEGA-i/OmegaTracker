@@ -4,7 +4,7 @@ import json
 import time
 from pathlib import Path
 import torch
-from supermimic.checkpoints import save_evaluation_checkpoint
+from omega_tracker.checkpoints import save_evaluation_checkpoint
 
 
 def main():

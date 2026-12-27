@@ -1,6 +1,6 @@
 import torch
 
-from supermimic.data import ResetSampler
+from omega_tracker.data import ResetSampler
 
 
 def test_bins_respect_clip_boundaries_and_mixture():

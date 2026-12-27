@@ -2,7 +2,7 @@ import itertools
 
 import pytest
 
-from supermimic.train import learning_rate
+from omega_tracker.train import learning_rate
 
 
 def test_paper_schedule_and_constant_tail():

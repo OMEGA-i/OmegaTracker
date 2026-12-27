@@ -6,7 +6,7 @@ sudo -n apt-get install -y build-essential
 export CC=${CC:-$(command -v gcc)} CXX=${CXX:-$(command -v g++)}
 .venv/bin/python - <<'PY'
 import torch
-from supermimic.compiler import check_compiler
+from omega_tracker.compiler import check_compiler
 check_compiler()
 f = torch.compile(lambda x: (x.sin() * x).sum(), fullgraph=True)
 x = torch.randn(1024, device='cuda', requires_grad=True)

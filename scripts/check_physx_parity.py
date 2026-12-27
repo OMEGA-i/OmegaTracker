@@ -25,13 +25,13 @@ def main():
         import numpy as np
         import torch
 
-        from supermimic.data import Motions
-        from supermimic.physx import PhysX, tensor
+        from omega_tracker.data import Motions
+        from omega_tracker.physx import PhysX, tensor
 
         motions = Motions([args.motion], args.device)
         # Diagnostic only: gains are irrelevant to the pre-step FK measurement.
         cfg = {
-            "asset_env": "SUPERMIMIC_PARITY_XML",
+            "asset_env": "OMEGA_TRACKER_PARITY_XML",
             "asset_format": "mjcf",
             "default_pose": {},
             "actuators": [

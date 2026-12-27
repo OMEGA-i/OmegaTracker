@@ -4,10 +4,10 @@ import argparse, json
 from pathlib import Path
 import numpy as np
 import torch
-from supermimic.kinematics import Kinematics
-from supermimic.core_v2 import Layout, WorldModel
-from supermimic.mjwarp import build_model
-from supermimic.data import select_motion_paths
+from omega_tracker.kinematics import Kinematics
+from omega_tracker.core_v2 import Layout, WorldModel
+from omega_tracker.mjwarp import build_model
+from omega_tracker.data import select_motion_paths
 
 
 def main():

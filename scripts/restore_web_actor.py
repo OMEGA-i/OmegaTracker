@@ -5,8 +5,8 @@ import json
 from pathlib import Path
 import numpy as np
 import torch
-from supermimic.core_v2 import Actor, Layout
-from supermimic.checkpoints import save_evaluation_checkpoint
+from omega_tracker.core_v2 import Actor, Layout
+from omega_tracker.checkpoints import save_evaluation_checkpoint
 
 
 def main():

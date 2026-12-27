@@ -2,17 +2,17 @@
 import argparse,json,os,time
 from pathlib import Path
 import torch
-from supermimic.core_v2 import Actor,Layout
-from supermimic.data import Motions,select_motion_paths
-from supermimic.mjwarp import MJWarp
-from supermimic.precision import configure_precision
+from omega_tracker.core_v2 import Actor,Layout
+from omega_tracker.data import Motions,select_motion_paths
+from omega_tracker.mjwarp import MJWarp
+from omega_tracker.precision import configure_precision
 
 def main():
  p=argparse.ArgumentParser();p.add_argument('--config',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--checkpoint',type=Path);p.add_argument('--motion-split',default='train40');p.add_argument('--reset-inactive',action='store_true');p.add_argument('--repeat',type=int,default=1);p.add_argument('--steps',type=int,default=500);p.add_argument('--root-inertia-probe',action='store_true');p.add_argument('--modes',nargs='+',default=['frame0','frame0_noise','random_reference','saved_runtime','saved_runtime_noise']);a=p.parse_args();c=json.loads(a.config.read_text());os.environ.update(c['asset_env']);torch.set_num_threads(2);torch.manual_seed(42)
  ck=torch.load(a.checkpoint or Path(c['training_run'])/'last.pt',map_location='cpu',mmap=True,weights_only=False);dev='cuda:0';configure_precision('tf32')
  if a.root_inertia_probe:
   import mujoco as mj
-  import supermimic.mjwarp as backend
+  import omega_tracker.mjwarp as backend
   original_build=backend.build_model
   def patched_build(cfg,names):
    model,params=original_build(cfg,names);root=int(model.jnt_bodyid[0]);model.body_mass[root]=7.60468;model.body_inertia[root]=[.0355137,.0275324,.0228779];model.body_ipos[root]=[.00046244,-.00004214,-.0147344];model.body_iquat[root]=[.707546,.706201,-.0235095,-.0102787];mj.mj_setConst(model,mj.MjData(model));return model,params

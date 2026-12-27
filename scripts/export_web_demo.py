@@ -18,11 +18,11 @@ import mujoco as mj
 import numpy as np
 import torch
 
-from supermimic.core_v2 import Actor, Layout, WorldModel
-from supermimic.kinematics import Kinematics
-from supermimic.data import select_motion_paths
-from supermimic.mjwarp import build_model
-from supermimic.physx import actuator_gains
+from omega_tracker.core_v2 import Actor, Layout, WorldModel
+from omega_tracker.kinematics import Kinematics
+from omega_tracker.data import select_motion_paths
+from omega_tracker.mjwarp import build_model
+from omega_tracker.physx import actuator_gains
 
 
 def digest(path):
@@ -196,7 +196,7 @@ def export(args):
     from scripts.export_web_onnx import export_networks, rollout_fixture
     networks = export_networks(output, actor, world)
     metadata = {
-        'format': 'supermimic-web-v2', 'learner_version': 2, **inference_metadata(actor, world), 'weight_storage': 'float32 ONNX', 'robot': args.robot, 'robot_name': cfg['robot'],
+        'format': 'omega-tracker-web-v2', 'learner_version': 2, **inference_metadata(actor, world), 'weight_storage': 'float32 ONNX', 'robot': args.robot, 'robot_name': cfg['robot'],
         'exported_at': datetime.now(timezone.utc).isoformat(),
         'completed_iterations': int(checkpoint['iteration']) + 1,
         'checkpoint_stage': 'numerical-validation' if 'smoke' in str(checkpoint['args'].get('output','')) else 'full-training',

@@ -121,7 +121,7 @@ class PhysX:
             ),
         }
         if cfg.get("asset_format", "urdf") == "mjcf":
-            self._asset_directory = tempfile.TemporaryDirectory(prefix="supermimic-physx-")
+            self._asset_directory = tempfile.TemporaryDirectory(prefix="omega-tracker-physx-")
             imported_asset = stage_physx_asset(asset, Path(self._asset_directory.name) / asset.name)
             spawn_options["asset_path"] = str(imported_asset)
             spawn = sim.MjcfFileCfg(

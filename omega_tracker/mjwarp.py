@@ -16,12 +16,12 @@ def build_model(cfg, names):
     import mujoco as mj
 
     source = Path(os.environ[cfg['asset_env']]).resolve()
-    with tempfile.TemporaryDirectory(prefix='supermimic-mjwarp-') as temp:
+    with tempfile.TemporaryDirectory(prefix='omega-tracker-mjwarp-') as temp:
         path = stage_physx_asset(source, Path(temp) / source.name)
         tree = ET.parse(path)
         root = tree.getroot()
         world = root.find('worldbody')
-        ET.SubElement(world, 'geom', name='supermimic_ground', type='plane', size='0 0 .1',
+        ET.SubElement(world, 'geom', name='omega_tracker_ground', type='plane', size='0 0 .1',
                       friction='1 .005 .0001', contype='1', conaffinity='1')
         for old in list(root.findall('actuator')):
             root.remove(old)
@@ -192,7 +192,7 @@ class MJWarp:
             self.wp.capture_launch(self.forward_graph)
 
     def step(self, action):
-        debug = os.environ.get('SUPERMIMIC_DEBUG_DIR')
+        debug = os.environ.get('OMEGA_TRACKER_DEBUG_DIR')
         if debug:
             before = {k:self.view(k).clone() for k in ('qpos', 'qvel', 'qacc_warmstart')}
         self.view('ctrl').copy_(self.default + self.context[:, 1:-3] + self.scale * action)

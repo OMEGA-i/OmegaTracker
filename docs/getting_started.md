@@ -51,9 +51,9 @@ with different joint order or inertia when resuming a checkpoint. SOMA
 Retargeter has its own bundled robot variants; those are not automatically
 interchangeable with the canonical training models here.
 
-Set `SUPERMIMIC_G1_MJCF`, `SUPERMIMIC_H2_MJCF` or `SUPERMIMIC_A3_MJCF`
+Set `OMEGA_TRACKER_G1_MJCF`, `OMEGA_TRACKER_H2_MJCF` or `OMEGA_TRACKER_A3_MJCF`
 to the corresponding absolute `robot.xml` path. Launcher scripts derive these
-from `SUPERMIMIC_ROBOT_ASSETS`, which defaults to `$PWD/assets/robots`.
+from `OMEGA_TRACKER_ROBOT_ASSETS`, which defaults to `$PWD/assets/robots`.
 See the per-robot README files and [control sources](control_sources.json).
 
 ## Data and retargeting
@@ -82,7 +82,7 @@ LaFAN / UMR entrypoints:
 .venv/bin/python scripts/fetch_lafan.py --help
 .venv-umr/bin/python scripts/lafan_to_smplx.py --help
 .venv-umr/bin/python scripts/run_umr.py --help
-.venv/bin/python -m supermimic.retarget --help
+.venv/bin/python -m omega_tracker.retarget --help
 ```
 
 The LaFAN split is explicit in `configs/lafan40.json`: 40 training clips and
@@ -95,8 +95,8 @@ the original authors' exact training clip list.
 Run from the project root. For example, with G1 assets and motions prepared:
 
 ```bash
-export SUPERMIMIC_G1_MJCF="$PWD/assets/robots/g1/robot.xml"
-.venv/bin/python -m supermimic.train \
+export OMEGA_TRACKER_G1_MJCF="$PWD/assets/robots/g1/robot.xml"
+.venv/bin/python -m omega_tracker.train \
   --config configs/g1.json --motions datasets/lafan/motions/g1 \
   --split-manifest datasets/lafan/manifest.json --motion-split train40 \
   --backend mujoco-warp --device cuda:0 --num-envs 4096 \

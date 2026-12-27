@@ -3,8 +3,8 @@
 import argparse
 import json
 import torch
-from supermimic.precision import configure_precision
-from supermimic.core_v2 import run_mlp
+from omega_tracker.precision import configure_precision
+from omega_tracker.core_v2 import run_mlp
 
 p = argparse.ArgumentParser()
 p.add_argument("--output", required=True)

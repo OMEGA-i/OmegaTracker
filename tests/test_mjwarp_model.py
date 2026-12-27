@@ -4,7 +4,7 @@ import numpy as np
 import pytest
 
 mj = pytest.importorskip('mujoco')
-from supermimic.mjwarp import build_model
+from omega_tracker.mjwarp import build_model
 
 
 def test_training_actuator_force_limit_and_source_preservation(tmp_path, monkeypatch):

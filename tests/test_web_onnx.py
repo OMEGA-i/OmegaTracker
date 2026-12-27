@@ -3,7 +3,7 @@ import subprocess
 from pathlib import Path
 import torch
 from test_learner_v2 import fixture
-from supermimic.core_v2 import Actor, WorldModel
+from omega_tracker.core_v2 import Actor, WorldModel
 from scripts.export_web_onnx import export_networks, rollout_fixture
 from scripts.export_web_demo import inference_metadata
 

@@ -5,8 +5,8 @@ from pathlib import Path
 
 import torch
 
-from supermimic.data import Motions
-from supermimic.mjwarp import MJWarp
+from omega_tracker.data import Motions
+from omega_tracker.mjwarp import MJWarp
 
 
 def main():

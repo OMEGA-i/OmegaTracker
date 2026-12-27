@@ -9,9 +9,9 @@ from zipfile import BadZipFile
 import numpy as np
 import torch
 
-from supermimic.core_v2 import Actor, Layout, VERSION
-from supermimic.data import Motions, select_motion_paths
-from supermimic.mjwarp import MJWarp
+from omega_tracker.core_v2 import Actor, Layout, VERSION
+from omega_tracker.data import Motions, select_motion_paths
+from omega_tracker.mjwarp import MJWarp
 
 
 def main():

@@ -1,9 +1,9 @@
 import numpy as np
 import torch
 
-from supermimic.core import Layout, Learner, lambda_returns
-from supermimic.data import Replay
-from supermimic.retarget import resample
+from omega_tracker.core import Layout, Learner, lambda_returns
+from omega_tracker.data import Replay
+from omega_tracker.retarget import resample
 
 
 def states(layout, n):
@@ -104,7 +104,7 @@ def test_resample_quaternion_shortest_arc():
 
 
 def test_physx_quaternion_boundary():
-    from supermimic.physx import from_physx
+    from omega_tracker.physx import from_physx
 
     x = torch.zeros(2, 13)
     x[:, 6] = 1
@@ -114,7 +114,7 @@ def test_physx_quaternion_boundary():
 
 
 def test_world_input_gradient_with_frozen_weights():
-    from supermimic.core import frozen
+    from omega_tracker.core import frozen
 
     l = Layout(2, 1)
     agent = Learner(l, torch.zeros(2), torch.tensor([[-1.0, 1.0]] * 2), 1, small=True)

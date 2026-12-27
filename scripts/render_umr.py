@@ -23,7 +23,7 @@ def render(source, output, start=0, end=None):
         robot_xml = str(result["robot_xml"].item())
         object_poses = None
         if "source_format" in result and str(result["source_format"].item()).startswith("grail"):
-            from supermimic.scene_pair import load_pair, playback_model
+            from omega_tracker.scene_pair import load_pair, playback_model
             _, scene_xml, object_poses = load_pair(source)
             object_poses = object_poses[start:end]
             model = playback_model(robot_xml, scene_xml)
