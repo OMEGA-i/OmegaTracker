@@ -11,10 +11,13 @@ from scipy.spatial.transform import Rotation
 def visual(xml, dest):
     m = mj.MjModel.from_xml_path(str(xml))
     scene = trimesh.Scene()
+    h2 = xml.parent.name == "h2"
     for b in range(1, m.nbody):
         name = m.body(b).name
         parts = []
         for i in np.where(m.geom_bodyid == b)[0]:
+            if h2 and m.geom_group[i] != 1:
+                continue  # Only the authored display meshes belong in the H2 GLB.
             g = m.geom(i)
             kind = int(m.geom_type[i])
             size = g.size
@@ -42,20 +45,15 @@ def visual(xml, dest):
             parts.append(obj.apply_transform(mat))
         if parts:
             obj = trimesh.util.concatenate(parts)
-            dark = any(
-                word in name.lower()
-                for word in (
-                    "ankle",
-                    "neck",
-                    "arm_yaw",
-                    "wrist",
-                    "hip_yaw",
-                    "foot",
-                    "spine1",
-                    "toe",
-                    "head",
-                )
-            )
+            if h2:
+                # Map the two MJCF gray levels to the studio shell and accent finishes.
+                visual_ids = np.flatnonzero((m.geom_bodyid == b) & (m.geom_group == 1))
+                dark = m.geom_rgba[visual_ids, :3].mean() < 0.55
+            else:
+                dark = any(word in name.lower() for word in (
+                    "ankle", "neck", "arm_yaw", "wrist", "hip_yaw",
+                    "foot", "spine1", "toe", "head",
+                ))
             obj.visual = trimesh.visual.TextureVisuals(
                 material=trimesh.visual.material.PBRMaterial(
                     baseColorFactor=[35, 49, 65, 255] if dark else [225, 232, 241, 255]
